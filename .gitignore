@@ -1,0 +1,13 @@
+.quarto/
+_livro/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+# Dados brutos: não versionar (podem ter licença que proíbe redistribuição).
+dados_brutos/*
+!dados_brutos/.gitkeep
+dados/*.csv
+# A pasta _freeze/ DEVE ser versionada (guarda os resultados já executados).
+
+/.quarto/
+**/*.quarto_ipynb

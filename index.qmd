@@ -1,0 +1,72 @@
+# Apresentação {.unnumbered}
+
+<!-- PROVISÓRIO: revisar texto, bases de dados, licenças e referências antes da primeira publicação. -->
+
+Todo banco que empresta dinheiro vive de uma aposta: a de que a maior parte dos clientes vai pagar o que deve. A estatística é a ferramenta que transforma essa aposta em decisão informada. Quem aprovar? Quanto cobrar de juros? Quanto reservar para as perdas? Como saber se uma mudança de política realmente funcionou ou se foi só sorte?
+
+Este livro ensina **Estatística (descritiva e inferencial) e Ciência de Dados aplicadas ao risco de crédito**, do primeiro conceito até a construção de um modelo de *credit scoring*. Cada tópico é apresentado em três camadas: a **definição formal**, com fonte e notação rigorosas; a **tradução didática**, que explica a intuição sem jargão; e a **implementação em Python**, aplicada a dados reais de crédito.
+
+## A história que conduz o curso
+
+O **Banco Data Driven** é uma instituição fictícia que está aprendendo, passo a passo, a decidir crédito com base em dados. A cada módulo, um(a) novo(a) analista de risco assume um desafio do Comitê de Crédito e herda as conclusões, os dados tratados e as dúvidas de quem veio antes. Você acompanha o raciocínio dessas pessoas, erra e revisa premissas com elas e, no fim, chega ao primeiro modelo de classificação de clientes.
+
+| Módulo | Tema | Quem conduz | Pergunta do comitê |
+|---|---|---|---|
+| 1 | Estatística descritiva e anatomia dos dados | **Ana Lise** | Quem são nossos clientes e quanto podemos confiar nesses dados? |
+| 2 | Probabilidade e variáveis aleatórias | **Beto Bayes** | Qual a chance de um cliente com certo histórico atrasar? |
+| 3 | Amostragem e estimação | **Amélia Representativa** | O que uma amostra pequena nos permite afirmar? |
+| 4 | Inferência e testes de hipóteses | **Hipólito Significante** | A diferença observada é real e relevante? |
+| 5 | Modelagem estatística e regressão | **Regina Ressão** | Como classificar clientes e onde fixar o ponto de corte? |
+
+::: {.callout-note}
+## Dados reais, história fictícia
+O banco, os personagens e as situações são inventados. Os dados, não: são conjuntos reais e públicos, mas vêm de outros contextos (países, épocas e instituições diferentes). Por isso, cada módulo traz uma **Nota de origem** que informa de onde os dados vêm, o que representam e quais são seus limites.
+:::
+
+## O que você encontra em cada capítulo
+
+1. **Objetivos de aprendizagem** e pré-requisitos do capítulo.
+2. **Abertura de negócio:** uma cena curta e a pergunta que o comitê faz.
+3. **Mini-exemplo manual:** poucos clientes fictícios, calculados à mão.
+4. **Definição formal:** a definição citada diretamente da obra de referência, com a notação do curso em LaTeX.
+5. **Tradução didática:** o que a fórmula quer dizer, em linguagem acessível.
+6. **Implementação em Python:** o conceito aplicado aos dados do módulo.
+7. **Leitura dos resultados:** o que o resultado significa para quem concede crédito.
+8. **Qualidade, armadilhas e limitações:** o que pode dar errado nos dados e no método.
+9. **Fechamento:** resumo em cinco pontos, exercícios em três níveis (básico, intermediário e desafio) e a resposta ao comitê.
+10. **Referências do capítulo.**
+
+## Como ler as definições
+
+As definições formais aparecem em caixas numeradas, com a **citação direta** da obra de referência (autor, ano e página), seguida da formalização na notação única do curso. Assim, o livro serve também como material de consulta: você pode voltar a qualquer definição e conferir sua fonte. Quando as obras divergem na definição ou nos símbolos, as versões são mostradas lado a lado e o curso explica a escolha adotada.
+
+## Como o código é apresentado
+
+Todo conceito quantitativo é calculado em **três degraus**, apresentados em abas:
+
+- **Pela fórmula:** o cálculo feito com operações básicas, espelhando a definição matemática.
+- **Com a biblioteca:** o mesmo resultado obtido com uma função pronta de `pandas`, `scipy` ou `statsmodels`.
+- **Conferência:** uma checagem de que os dois resultados coincidem, e, quando não coincidem, uma explicação do motivo.
+
+O código está sempre em português e começa simples: nos dois primeiros capítulos ele é linear, sem funções próprias. Elas entram a partir do Capítulo 3, quando a repetição de blocos justifica encapsulá-las. Os blocos aparecem dobrados; clique em **Ver código** para abri-los, ou use o botão de código no topo da página para ver o notebook completo.
+
+## Pré-requisitos e ferramentas
+
+Você precisa de matemática de ensino médio (somatórios, funções, proporções) e curiosidade. Conhecimento prévio de Python ajuda, mas não é exigido: o código é introduzido gradualmente.
+
+Os capítulos são notebooks Jupyter, que você pode apenas ler ou executar no seu computador. As ferramentas são Python 3.12 e as bibliotecas `pandas`, `numpy`, `scipy`, `statsmodels`, `matplotlib` e `seaborn`; a biblioteca `scikit-learn` aparece somente no último módulo, para partição de dados e métricas de avaliação.
+
+## Bibliografia de referência
+
+A notação e os conceitos teóricos do curso fundamentam-se nas obras abaixo. Quando um tópico vai além delas, o capítulo indica a fonte complementar.
+
+- **Bussab, W. O.; Morettin, P. A.** (2010). *Estatística Básica.* Análise exploratória de dados, probabilidade, variáveis aleatórias e inferência clássica.
+- **Triola, M. F.** (2017). *Introdução à Estatística.* Amostragem, vieses, intervalos de confiança e interpretação de testes.
+- **Fávero, L. P.; Belfiore, P.** (2017). *Manual de Análise de Dados.* Testes de aderência, pressupostos paramétricos e modelagem.
+<!-- - **@bussab2010** -->
+
+<!-- PROVISÓRIO: conferir autores, ordem, edição e editora de cada obra no exemplar e igualar ao referencias.bib. -->
+
+## Uma palavra de cautela
+
+Este é um material didático. Os modelos e as decisões apresentados servem para aprender estatística, e não substituem as políticas de crédito, a regulação e a governança de modelos de uma instituição real. Ao longo do curso, você vai ver também que variáveis como idade levantam questões de ética, de regulação e de explicabilidade, e que um bom modelo estatístico não basta para uma boa decisão de crédito.
