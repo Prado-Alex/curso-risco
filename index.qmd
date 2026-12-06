@@ -1,72 +1,88 @@
+---
+nocite: |
+  @bussab2010, @triola2017, @favero2017
+---
+
+
 # Apresentação {.unnumbered}
 
-<!-- PROVISÓRIO: revisar texto, bases de dados, licenças e referências antes da primeira publicação. -->
+::: {.callout-note}
+## Livro em construção {.unnumbered}
+Os capítulos são publicados à medida que ficam prontos.  
+Hoje o Módulo 1 está em construção, e os demais módulos estão planejados.
+:::
 
 Todo banco que empresta dinheiro vive de uma aposta: a de que a maior parte dos clientes vai pagar o que deve. A estatística é a ferramenta que transforma essa aposta em decisão informada. Quem aprovar? Quanto cobrar de juros? Quanto reservar para as perdas? Como saber se uma mudança de política realmente funcionou ou se foi só sorte?
 
-Este livro ensina **Estatística (descritiva e inferencial) e Ciência de Dados aplicadas ao risco de crédito**, do primeiro conceito até a construção de um modelo de *credit scoring*. Cada tópico é apresentado em três camadas: a **definição formal**, com fonte e notação rigorosas; a **tradução didática**, que explica a intuição sem jargão; e a **implementação em Python**, aplicada a dados reais de crédito.
+Este livro apresenta **estatística (descritiva e inferencial) e ciência de dados aplicadas ao risco de crédito**, do conceito fundamental à construção de um modelo de *credit scoring*. Cada tópico é estruturado em três camadas:  
+- **Definição formal:** enunciado direto com fonte e notação matemática em LaTeX.  
+- **Tradução didática:** explicação intuitiva do significado prático, sem jargão desnecessário.  
+- **Implementação em Python:** aplicação do conceito a dados reais de crédito.  
 
-## A história que conduz o curso
+## A história que conduz o curso {.unnumbered}
 
-O **Banco Data Driven** é uma instituição fictícia que está aprendendo, passo a passo, a decidir crédito com base em dados. A cada módulo, um(a) novo(a) analista de risco assume um desafio do Comitê de Crédito e herda as conclusões, os dados tratados e as dúvidas de quem veio antes. Você acompanha o raciocínio dessas pessoas, erra e revisa premissas com elas e, no fim, chega ao primeiro modelo de classificação de clientes.
+::: {.callout-note}
+## Dados reais, história fictícia {.unnumbered}
+O banco, os personagens e as situações são inventados. Os dados, não: são conjuntos reais e públicos, mas vêm de outros contextos (países, épocas e instituições diferentes). Por isso, cada módulo inclui uma **Nota de origem** que informa de onde os dados vêm, o que representam e quais são seus limites.
+:::
+
+O **Banco Data Driven** é uma instituição fictícia que está aprendendo, passo a passo, a decidir crédito com base em dados. A cada módulo, um(a) analista de risco assume um desafio proposto pelo Comitê de Crédito e herda as conclusões, os dados tratados e as dúvidas de quem veio antes. Você acompanha o raciocínio dessas pessoas, erra e revisa premissas com elas e, no fim, chega ao primeiro modelo de classificação de clientes.
 
 | Módulo | Tema | Quem conduz | Pergunta do comitê |
 |---|---|---|---|
 | 1 | Estatística descritiva e anatomia dos dados | **Ana Lise** | Quem são nossos clientes e quanto podemos confiar nesses dados? |
-| 2 | Probabilidade e variáveis aleatórias | **Beto Bayes** | Qual a chance de um cliente com certo histórico atrasar? |
-| 3 | Amostragem e estimação | **Amélia Representativa** | O que uma amostra pequena nos permite afirmar? |
+| 2 | Probabilidade e variáveis aleatórias | **Beto Bayes** | Qual é a chance de um cliente com certo histórico atrasar? |
+| 3 | Amostragem e estimação | **Amélia Representativa** | O que uma amostra permite afirmar sobre a carteira? |
 | 4 | Inferência e testes de hipóteses | **Hipólito Significante** | A diferença observada é real e relevante? |
 | 5 | Modelagem estatística e regressão | **Regina Ressão** | Como classificar clientes e onde fixar o ponto de corte? |
 
-::: {.callout-note}
-## Dados reais, história fictícia
-O banco, os personagens e as situações são inventados. Os dados, não: são conjuntos reais e públicos, mas vêm de outros contextos (países, épocas e instituições diferentes). Por isso, cada módulo traz uma **Nota de origem** que informa de onde os dados vêm, o que representam e quais são seus limites.
-:::
+## O que você encontra em cada capítulo {.unnumbered}
 
-## O que você encontra em cada capítulo
+Cada capítulo segue um roteiro padrão para facilitar o estudo e a consulta:  
 
-1. **Objetivos de aprendizagem** e pré-requisitos do capítulo.
-2. **Abertura de negócio:** uma cena curta e a pergunta que o comitê faz.
-3. **Mini-exemplo manual:** poucos clientes fictícios, calculados à mão.
-4. **Definição formal:** a definição citada diretamente da obra de referência, com a notação do curso em LaTeX.
-5. **Tradução didática:** o que a fórmula quer dizer, em linguagem acessível.
-6. **Implementação em Python:** o conceito aplicado aos dados do módulo.
-7. **Leitura dos resultados:** o que o resultado significa para quem concede crédito.
-8. **Qualidade, armadilhas e limitações:** o que pode dar errado nos dados e no método.
-9. **Fechamento:** resumo em cinco pontos, exercícios em três níveis (básico, intermediário e desafio) e a resposta ao comitê.
-10. **Referências do capítulo.**
+1. **Objetivos de aprendizagem** e pré-requisitos do capítulo.  
+2. **Abertura de negócio:** uma cena curta e a pergunta que o comitê faz.  
+3. **Exemplo feito à mão:** cálculo com poucos registros fictícios, sem uso de código.  
+4. **Definição formal:** citação direta da obra de referência e notação padronizada do curso.    
+5. **Tradução didática:** intuição matemática e conexão com a lógica do crédito.    
+6. **Implementação em Python:** aplicação do método aos dados do módulo. 
+7. **Leitura dos resultados:** o que o resultado significa para quem concede crédito.  
+8. **Qualidade, armadilhas e limitações:** o que pode dar errado nos dados e no método.  
+9. **Fechamento:** resumo em cinco pontos, exercícios em três níveis (básico, intermediário e desafio) e a resposta que o analista leva ao comitê.  
+10. **Referências do capítulo:** fontes citadas no capítulo.
 
-## Como ler as definições
+## Pré-requisitos e ferramentas {.unnumbered}
 
-As definições formais aparecem em caixas numeradas, com a **citação direta** da obra de referência (autor, ano e página), seguida da formalização na notação única do curso. Assim, o livro serve também como material de consulta: você pode voltar a qualquer definição e conferir sua fonte. Quando as obras divergem na definição ou nos símbolos, as versões são mostradas lado a lado e o curso explica a escolha adotada.
+Para acompanhar o curso, bastam noções de matemática do ensino médio (somatórios, funções e proporções) e disposição para investigar dados. Experiência prévia em Python ajuda, mas não é exigido: o código é introduzido gradualmente ao longo dos módulos.  
 
-## Como o código é apresentado
+Os capítulos são desenvolvidos como notebooks Jupyter e executados em **Python 3.12**. As principais bibliotecas utilizadas são:  
 
-Todo conceito quantitativo é calculado em **três degraus**, apresentados em abas:
+- **Análise e cálculo:** `pandas`, `numpy`, `scipy` e `statsmodels`.
+- **Visualização:** `matplotlib` e `seaborn`.
+- **Avaliação e modelagem supervisionada:** `scikit-learn` (introduzida no último módulo para partição de dados e métricas de desempenho).
 
-- **Pela fórmula:** o cálculo feito com operações básicas, espelhando a definição matemática.
-- **Com a biblioteca:** o mesmo resultado obtido com uma função pronta de `pandas`, `scipy` ou `statsmodels`.
-- **Conferência:** uma checagem de que os dois resultados coincidem, e, quando não coincidem, uma explicação do motivo.
+O repositório do curso reúne o código-fonte, as instruções de execução e os scripts que preparam os dados. Os dados em si **não são redistribuídos**: cada base tem a sua licença e os seus termos de uso, indicados na Nota de origem do módulo, e você baixa o arquivo na fonte original.
 
-O código está sempre em português e começa simples: nos dois primeiros capítulos ele é linear, sem funções próprias. Elas entram a partir do Capítulo 3, quando a repetição de blocos justifica encapsulá-las. Os blocos aparecem dobrados; clique em **Ver código** para abri-los, ou use o botão de código no topo da página para ver o notebook completo.
+## Como ler as definições {.unnumbered}
 
-## Pré-requisitos e ferramentas
+As definições formais aparecem em blocos numerados, com citação da obra de referência e escrita na notação adotada pelo livro. Quando houver divergência de notação ou definição entre autores, as versões são apresentadas lado a lado com a justificativa da escolha adotada.
 
-Você precisa de matemática de ensino médio (somatórios, funções, proporções) e curiosidade. Conhecimento prévio de Python ajuda, mas não é exigido: o código é introduzido gradualmente.
+## Como o código é apresentado {.unnumbered}
 
-Os capítulos são notebooks Jupyter, que você pode apenas ler ou executar no seu computador. As ferramentas são Python 3.12 e as bibliotecas `pandas`, `numpy`, `scipy`, `statsmodels`, `matplotlib` e `seaborn`; a biblioteca `scikit-learn` aparece somente no último módulo, para partição de dados e métricas de avaliação.
+Este é um livro de estatística e não um manual de sintaxe de Python. Por isso, todo conceito começa com um exemplo manual; o código entra quando ajuda a consolidar o raciocínio ou quando o volume de dados exige automação.
 
-## Bibliografia de referência
+Quando o conceito envolve fórmula, o código é organizado em até **três abas**:
 
-A notação e os conceitos teóricos do curso fundamentam-se nas obras abaixo. Quando um tópico vai além delas, o capítulo indica a fonte complementar.
+- **Pela fórmula:** o cálculo feito a partir da expressão matemática, usando operações básicas.
+- **Com a biblioteca:** uso de função consolidada de `pandas`, `scipy` ou `statsmodels`.
+- **Conferência:** uma checagem de que os dois resultados coincidem e, quando não coincidem, uma explicação do motivo.
 
-- **Bussab, W. O.; Morettin, P. A.** (2010). *Estatística Básica.* Análise exploratória de dados, probabilidade, variáveis aleatórias e inferência clássica.
-- **Triola, M. F.** (2017). *Introdução à Estatística.* Amostragem, vieses, intervalos de confiança e interpretação de testes.
-- **Fávero, L. P.; Belfiore, P.** (2017). *Manual de Análise de Dados.* Testes de aderência, pressupostos paramétricos e modelagem.
-<!-- - **@bussab2010** -->
+O código é escrito em português e evolui na complexidade: nos dois primeiros capítulos, a estrutura é sequencial, sem funções autorais; a partir do Capítulo 3, funções passam a ser criadas quando reduzem repetição. Por padrão, os blocos vêm recolhidos (**Ver código**), com opção de expandir o notebook completo no topo da página.
 
-<!-- PROVISÓRIO: conferir autores, ordem, edição e editora de cada obra no exemplar e igualar ao referencias.bib. -->
+## Uma palavra de cautela {.unnumbered}
 
-## Uma palavra de cautela
+Este é um material didático. Os exemplos, métricas e modelos servem para desenvolver o raciocínio estatístico e não substituem políticas internas de crédito, diretrizes regulatórias ou estruturas de governança de modelos de uma instituição real. Ao longo do curso, você vai ver também que variáveis como idade levantam questões de ética, de regulação e de explicabilidade, e que um bom modelo estatístico não basta para uma boa decisão de crédito.
 
-Este é um material didático. Os modelos e as decisões apresentados servem para aprender estatística, e não substituem as políticas de crédito, a regulação e a governança de modelos de uma instituição real. Ao longo do curso, você vai ver também que variáveis como idade levantam questões de ética, de regulação e de explicabilidade, e que um bom modelo estatístico não basta para uma boa decisão de crédito.
+## Bibliografia de referência {.unnumbered}
+
+A notação e os fundamentos teóricos deste curso baseiam-se nas obras listadas abaixo. Quando um tema exige aprofundamento adicional, o capítulo correspondente indica fontes complementares.

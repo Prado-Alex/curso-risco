@@ -1,36 +1,31 @@
-# Configuração do projeto Quarto (livro digital).
-# Este arquivo diz ao Quarto quais capítulos existem, em que ordem aparecem
-# e como o HTML final deve ser gerado.
-
 project:
   type: book
   output-dir: _livro          # pasta onde o HTML final é gravado
 
 book:
-  title: "Estatística e Ciência de Dados Aplicadas ao Risco Bancário"
-  subtitle: "Um curso com o Banco Data Driven"
-  author: "Seu Nome"          # troque pelo seu nome
+  title: "Estatística e Ciência de Dados Aplicadas ao Setor Bancário"
+  subtitle: "Modelagem de Risco de Crédito"
+  description: "Estudos práticos a partir de dados reais e da história fictícia do Banco Data Driven."
+  author: "Alex Anicésio Nunes do Prado"
+  date: today         # data da compilação
+
   chapters:
     - index.qmd
-    - part: "Módulo 0 · Teste do projeto"
+    - part: "Módulo 1 · Anatomia dos dados"
       chapters:
-        - capitulos/00_teste_quarto.ipynb
-    # Quando o teste funcionar, descomente (ou crie) os capítulos reais:
-    # - part: "Módulo 1 · Anatomia dos dados"
-    #   chapters:
-    #     - capitulos/01_tipologia.ipynb
-    #     - capitulos/02_qualidade.ipynb
+        - capitulos/01_tipologia.ipynb
+        # - capitulos/02_qualidade.ipynb
 
 lang: pt-BR                   # idioma do livro (rótulos como "Figura", "Tabela")
 bibliography: referencias.bib # arquivo com as referências citadas como [@chave]
-# Estilo ABNT (opcional): baixe um arquivo .csl da ABNT, salve nesta pasta
-# e descomente a linha abaixo.
-# csl: associacao-brasileira-de-normas-tecnicas.csl
+link-citations: true          # citações clicáveis
+csl: associacao-brasileira-de-normas-tecnicas.csl # estilo ABNT
 
 format:
   html:
     theme: cosmo
     toc: true
+    # number-depth: 0
     code-fold: true           # código dobrado, o aluno abre se quiser
     code-summary: "Ver código"
     code-tools: true          # botão para ver/baixar o código-fonte

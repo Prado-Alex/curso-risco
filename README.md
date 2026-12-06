@@ -1,111 +1,116 @@
-# Pacote inicial: curso-risco
+# Estatística e Ciência de Dados Aplicadas ao Risco Bancário
 
-Projeto mínimo para você entender como o Quarto funciona com o VS Code e com notebooks `.ipynb`. Ele contém um capítulo de teste (`capitulos/00_teste_quarto.ipynb`) que usa todos os recursos que os capítulos reais vão usar.
+Um livro digital interativo que ensina **Estatística (descritiva e inferencial) e Ciência de Dados aplicadas ao risco de crédito**, do primeiro conceito até a construção de um modelo de *credit scoring*. Cada tópico é apresentado em três camadas: a **definição formal**, com citação direta da obra de referência; a **tradução didática**, que explica a intuição sem jargão; e a **implementação em Python**, aplicada a dados reais de crédito.
 
-## O que há aqui
+O curso é conduzido por uma história: o **Banco Data Driven**, instituição fictícia, e analistas que assumem, a cada módulo, um novo desafio do Comitê de Crédito. A história é inventada, mas os dados são reais.
+
+> **Status:** em desenvolvimento. O Módulo 1 está em construção; os demais estão planejados.
+
+## O que você vai encontrar
+
+| Módulo | Tema | Situação |
+|:---:|:---|:---|
+| 1 | Estatística descritiva e anatomia dos dados | em construção |
+| 2 | Probabilidade e variáveis aleatórias | planejado |
+| 3 | Amostragem e estimação | planejado |
+| 4 | Inferência e testes de hipóteses | planejado |
+| 5 | Modelagem estatística e regressão | planejado |
+
+Cada capítulo segue a mesma estrutura: objetivos de aprendizagem, uma cena de negócio, um exemplo feito à mão, a definição formal, a tradução didática, a implementação em Python, a leitura dos resultados, as armadilhas e limitações, e exercícios com gabarito.
+
+## Para quem é
+
+Para quem quer aprender estatística aplicada a crédito, com rigor e com contexto de negócio. São suficientes matemática de ensino médio e curiosidade. Conhecimento prévio de Python ajuda, mas não é exigido: o código começa simples e é introduzido gradualmente.
+
+## Como executar localmente
+
+### Requisitos
+
+- [Python](https://www.python.org/) 3.12
+- [Quarto](https://quarto.org/docs/get-started/)
+- [Git](https://git-scm.com/)
+
+### Passo a passo
+
+1. **Clone o repositório e entre na pasta:**
+
+   ```bash
+   git clone https://github.com/Prado-Alex/curso-risco.git
+   cd curso-risco
+   ```
+
+2. **Crie e ative um ambiente virtual, e instale as bibliotecas:**
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+3. **Obtenha os dados** (veja a seção seguinte) e prepare-os:
+
+   ```bash
+   python scripts/preparar_taiwan.py
+   ```
+
+4. **Compile o livro:**
+
+   ```bash
+   quarto render --execute
+   ```
+
+   O HTML é gerado na pasta `_livro/`. Para acompanhar as mudanças enquanto escreve ou estuda, use `quarto preview`.
+
+## Dados
+
+Os dados **não são redistribuídos** neste repositório. Cada base tem a sua própria licença e os seus termos de uso, descritos na página de origem, e você deve consultá-los antes de usar a base.
+
+O Módulo 1 usa a base *Default of Credit Card Clients* (UCI Machine Learning Repository), que descreve clientes de cartão de crédito de um emissor de Taiwan, em 2005. Para usá-la:
+
+1. Baixe o arquivo na página da base e salve-o na pasta `dados_brutos/`.
+2. Rode `python scripts/preparar_taiwan.py`. O script renomeia as colunas para o português, decodifica as categorias e separa uma parte dos clientes para validação, com semente fixa, gravando os resultados em `dados/`.
+
+Cada módulo traz uma **Nota de origem** que informa de onde vêm os dados, o que representam e quais são as suas limitações.
+
+## Estrutura do projeto
 
 ```
 curso-risco/
-├── _quarto.yml              configuração do livro (capítulos, idioma, tema)
-├── index.qmd                página inicial (substitua pelo seu)
-├── referencias.bib          bibliografia (os 3 livros-base, a conferir)
-├── requirements.txt         bibliotecas Python
-├── environment.yml          ambiente conda (usa o requirements.txt)
-├── capitulos/
-│   └── 00_teste_quarto.ipynb   capítulo de teste (não faz parte do curso)
-├── scripts/
-│   └── preparar_taiwan.py      prepara a base do Módulo 1 (use depois)
-├── dados/                   bases preparadas
-├── dados_brutos/            arquivos baixados, sem alterações
-└── .vscode/extensions.json  extensões recomendadas
+├── _quarto.yml          configuração do livro
+├── index.qmd            apresentação do curso
+├── referencias.bib      bibliografia
+├── requirements.txt     bibliotecas Python
+├── capitulos/           um notebook (.ipynb) por capítulo
+├── scripts/             preparação dos dados
+├── dados/               bases preparadas (não versionadas)
+├── dados_brutos/        arquivos originais (não versionados)
+└── _freeze/             resultados já executados, usados na compilação
 ```
 
-## 1. Preparar o ambiente Python
+## Bibliografia de referência
 
-**Com conda:**
+A notação e os conceitos teóricos fundamentam-se nas obras abaixo. Os capítulos citam trechos curtos delas, com autor, ano e página, para fins de estudo.
 
-```bash
-conda env create -f environment.yml
-conda activate curso-risco
-```
+- Bussab, W. O.; Morettin, P. A. (2010). *Estatística Básica*.
+- Triola, M. F. (2017). *Introdução à Estatística*.
+- Fávero, L. P.; Belfiore, P. (2017). *Manual de Análise de Dados*.
 
-**Com venv:**
+<!-- PROVISÓRIO: conferir autores, ordem, edição e editora de cada obra e igualar ao referencias.bib. -->
 
-```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+## Sugestões e correções
 
-## 2. Instalar o Quarto e abrir no VS Code
+Encontrou um erro, uma explicação confusa ou uma ideia para melhorar o material? Abra uma [*issue*](https://github.com/Prado-Alex/curso-risco/issues) descrevendo o capítulo e o trecho.
 
-1. Instale o Quarto (quarto.org, seção "Get Started") e confira com `quarto --version`.
-2. No VS Code, use **File > Open Folder** e abra a pasta `curso-risco` inteira. Aceite as extensões recomendadas (Quarto, Python e Jupyter).
-3. Abra o terminal integrado (`` Ctrl+` ``) e **ative o ambiente** do passo 1. O Quarto usa o Python do ambiente ativo.
-4. Rode `quarto check jupyter`. Ele deve listar o seu Python e um kernel chamado `python3`.
-5. Abra `capitulos/00_teste_quarto.ipynb`. No canto superior direito, clique em **Select Kernel** e escolha o ambiente `curso-risco` (ou `.venv`).
+## Aviso
 
-## 3. Primeira compilação
+Este é um material didático. Os modelos e as decisões apresentados servem para aprender estatística e não substituem as políticas de crédito, a regulação e a governança de modelos de uma instituição real.
 
-Há dois jeitos de trabalhar, e é aqui que o Quarto difere do `nbconvert`.
+## Licença
 
-**Jeito 1: o Quarto executa tudo (recomendado para o resultado final).**
+A definir. Até a escolha de uma licença, todos os direitos permanecem reservados ao autor.
 
-```bash
-quarto render --execute
-```
+<!-- PROVISÓRIO: escolher uma licença para o texto (por exemplo, uma Creative Commons) e outra para o código (por exemplo, MIT) antes de tornar o repositório público. -->
 
-Executa todos os notebooks do zero e grava o livro em `_livro/index.html`. Abra esse arquivo no navegador.
+## Autor
 
-**Jeito 2: você executa no VS Code e o Quarto só formata (bom para escrever).**
-
-1. No notebook, clique em **Run All** e salve (os resultados ficam gravados no `.ipynb`).
-2. Em outro terminal, rode `quarto preview`. O navegador abre o livro e atualiza sozinho a cada vez que você salva o notebook.
-
-Para compilar só um capítulo: `quarto render capitulos/00_teste_quarto.ipynb --execute`.
-
-### Diferenças em relação ao nbconvert
-
-| | `jupyter nbconvert` | Quarto |
-|---|---|---|
-| Unidade | 1 notebook vira 1 arquivo | 1 projeto vira 1 livro com menu |
-| Configuração | opções na linha de comando | `_quarto.yml` |
-| Execução | só com `--execute` | para `.ipynb`, só com `--execute`; sem a opção, usa os resultados gravados |
-| Referências cruzadas e citações | não tem | `@fig-nome`, `@def-nome`, `[@chave]` |
-| Opções por célula | tags e metadados | linhas `#\|` no topo da célula de código |
-
-## 4. O que cada recurso do capítulo de teste faz
-
-- **`# Título`** na primeira célula: título do capítulo no menu.
-- **`#| label: fig-...` e `#| fig-cap: "..."`**: numeram a figura e permitem citá-la com `@fig-...`.
-- **`::: {#def-media}`**: caixa de definição numerada automaticamente.
-- **`[@bussab2010, p. 00]`**: citação que busca a referência em `referencias.bib`.
-- **`::: {.panel-tabset}`**: abas (usadas no padrão fórmula, biblioteca e conferência).
-- **`::: {.callout-note}`**: caixa de destaque.
-- **`Markdown(f"...")`**: frase montada com resultados calculados.
-
-## 5. Pontos a validar no primeiro teste
-
-Estes pontos seguem a documentação do Quarto, mas não pude executar o Quarto no ambiente em que preparei o pacote. Confira:
-
-- O capítulo aparece no menu e o HTML sai em `_livro/`.
-- Os resultados aparecem com `quarto render --execute`.
-- As **abas com código** funcionam. Se não funcionarem, troque `::: {.panel-tabset}` por três subseções comuns com os mesmos títulos.
-- A lista de referências aparece ao final do capítulo e os rótulos saem em português ("Figura", "Tabela", "Definição").
-
-O código Python do notebook e o script `preparar_taiwan.py` foram executados e testados (o script, com arquivos sintéticos que imitam os dois formatos da base, o da UCI e o do Kaggle).
-
-## 6. Problemas comuns
-
-- **"Jupyter not found" ou kernel não encontrado:** ative o ambiente, rode `pip install jupyter ipykernel` e depois `python -m ipykernel install --user`.
-- **Página sem gráficos ou tabelas:** faltou `--execute` (ou o Run All antes do `preview`).
-- **Resultado desatualizado:** a pasta `_freeze/` guarda resultados já executados (`freeze: auto`). Para forçar a reexecução, apague a subpasta do capítulo dentro de `_freeze/`.
-- **Versionamento:** versione `_freeze/`, mas não versione `_livro/`, `.quarto/` nem `dados_brutos/` (já está no `.gitignore`).
-
-## 7. Do teste ao curso
-
-1. Em `_quarto.yml`, remova o Módulo 0 e liste os capítulos reais.
-2. Substitua `index.qmd` pelo seu.
-3. Baixe a base de Taiwan na página da UCI para `dados_brutos/` (**confira a licença vigente antes de redistribuir**) e rode `python scripts/preparar_taiwan.py`. O script ainda não foi testado com o arquivo real; compare as saídas com a documentação da base.
-4. Cada capítulo novo é um `.ipynb` em `capitulos/`, com `# Título` na primeira célula, listado no `_quarto.yml`.
-5. Antes de publicar, confira autores, edição e editora das entradas de `referencias.bib` no exemplar físico.
+[@Prado-Alex](https://github.com/Prado-Alex)

@@ -3,7 +3,8 @@ Prepara a base "Default of Credit Card Clients" (UCI, Taiwan, 2005) para o curso
 
 O que o script faz (apenas transformações mecânicas; tratamentos pedagógicos,
 como lidar com códigos sem documentação, ficam no notebook do Capítulo 2):
-  1. lê o arquivo bruto baixado da página da base (.csv, .xls ou .xlsx);
+  1. obtém os dados: baixa da UCI com o pacote ucimlrepo (padrão) ou lê um
+     arquivo bruto (.csv, .xls ou .xlsx) salvo em dados_brutos/;
   2. renomeia as colunas para o português padronizado do curso;
   3. renumera os meses: 1 = mês mais recente, 6 = mais antigo;
   4. troca os códigos de sexo, escolaridade e estado civil por rótulos
@@ -11,9 +12,14 @@ como lidar com códigos sem documentação, ficam no notebook do Capítulo 2):
   5. separa desenvolvimento e validação (estratificado pelo alvo, semente fixa).
 
 Como usar (a partir da raiz do projeto):
-    1. baixe a base na página da UCI e salve o arquivo em dados_brutos/
-       (confira a licença vigente na página antes de qualquer redistribuição);
-    2. rode:  python scripts/preparar_taiwan.py
+    python scripts/preparar_taiwan.py                  # baixa da UCI (precisa de internet)
+    python scripts/preparar_taiwan.py --fonte arquivo  # usa um arquivo de dados_brutos/
+
+Fonte e licença: Yeh, I-Cheng (2009). Default of Credit Card Clients. UCI Machine
+Learning Repository, https://doi.org/10.24432/C55S3H. Licença CC BY 4.0: ao
+publicar qualquer material derivado, dê o crédito, indique o link da licença e
+informe as alterações feitas (aqui: colunas renomeadas, categorias decodificadas
+e parte dos clientes separada para validação).
 
 Saídas:
     dados/credito_cartoes.csv            (desenvolvimento)
@@ -32,6 +38,9 @@ PASTA_BRUTOS = RAIZ_PROJETO / "dados_brutos"
 PASTA_DADOS = RAIZ_PROJETO / "dados"
 
 ALVO = "inadimplencia_proximo_mes"
+
+ID_BASE_UCI = 350
+NOME_COPIA_BRUTA = "uci_default_of_credit_card_clients.csv"
 
 ROTULOS_SEXO = {1: "masculino", 2: "feminino"}
 ROTULOS_ESCOLARIDADE = {1: "pós-graduação", 2: "universidade", 3: "ensino médio", 4: "outros"}
@@ -58,6 +67,28 @@ def localizar_arquivo_bruto():
     return candidatos[0]
 
 
+def ler_via_ucimlrepo():
+    """Baixa a base da UCI e guarda uma cópia bruta em dados_brutos/ (não versionada)."""
+    try:
+        from ucimlrepo import fetch_ucirepo
+    except ImportError as erro:
+        raise SystemExit(
+            "O pacote 'ucimlrepo' não está instalado. Rode: pip install ucimlrepo "
+            "(ou use --fonte arquivo com um arquivo salvo em dados_brutos/)."
+        ) from erro
+
+    base_uci = fetch_ucirepo(id=ID_BASE_UCI)
+    dados = base_uci.data
+    partes = [getattr(dados, nome, None) for nome in ("ids", "features", "targets")]
+    partes = [parte for parte in partes if parte is not None and parte.shape[1] > 0]
+    base = pd.concat(partes, axis=1)
+
+    PASTA_BRUTOS.mkdir(exist_ok=True)
+    base.to_csv(PASTA_BRUTOS / NOME_COPIA_BRUTA, index=False, encoding="utf-8")
+    print(f"Cópia bruta salva em {PASTA_BRUTOS / NOME_COPIA_BRUTA}")
+    return base
+
+
 def ler_base_bruta(caminho):
     """Lê o arquivo bruto, tratando o cabeçalho de duas linhas da versão da UCI."""
     caminho = Path(caminho)
@@ -70,9 +101,12 @@ def ler_base_bruta(caminho):
 
     base = ler(0)
     nomes = [normalizar_nome_coluna(coluna) for coluna in base.columns]
-    # Na versão da UCI, a primeira linha traz X1, X2, ... e os nomes vêm na segunda.
+    # Na planilha da UCI, a primeira linha traz X1, X2, ... e os nomes descritivos vêm na segunda.
     if "limit_bal" not in nomes and "x1" in nomes:
-        base = ler(1)
+        segunda_leitura = ler(1)
+        nomes_segunda = [normalizar_nome_coluna(coluna) for coluna in segunda_leitura.columns]
+        if "limit_bal" in nomes_segunda:
+            base = segunda_leitura
     return base
 
 
@@ -96,6 +130,14 @@ def montar_dicionario_renomeacao():
     for mes in range(1, 7):
         renomear[f"bill_amt{mes}"] = f"valor_fatura_{mes}"
         renomear[f"pay_amt{mes}"] = f"valor_pago_{mes}"
+
+    # Nomes originais da UCI (X1 a X23 e Y), usados pelo pacote ucimlrepo.
+    renomear.update({"x1": "limite_credito", "x2": "sexo", "x3": "escolaridade",
+                     "x4": "estado_civil", "x5": "idade"})
+    for mes in range(1, 7):
+        renomear[f"x{5 + mes}"] = f"status_pagamento_{mes}"    # X6 a X11 (PAY_0, PAY_2 a PAY_6)
+        renomear[f"x{11 + mes}"] = f"valor_fatura_{mes}"       # X12 a X17 (BILL_AMT1 a 6)
+        renomear[f"x{17 + mes}"] = f"valor_pago_{mes}"         # X18 a X23 (PAY_AMT1 a 6)
     return renomear
 
 
@@ -154,15 +196,20 @@ def separar_desenvolvimento_validacao(base, fracao_validacao, semente):
 
 def principal():
     analisador = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    analisador.add_argument("--entrada", type=Path, default=None, help="arquivo bruto (padrão: o primeiro em dados_brutos/)")
+    analisador.add_argument("--fonte", choices=["ucimlrepo", "arquivo"], default="ucimlrepo",
+                            help="de onde obter os dados (padrão: ucimlrepo, que baixa da UCI)")
+    analisador.add_argument("--entrada", type=Path, default=None, help="com --fonte arquivo: arquivo bruto (padrão: o primeiro em dados_brutos/)")
     analisador.add_argument("--fracao_validacao", type=float, default=0.2, help="fração reservada para validação (padrão: 0,2)")
     analisador.add_argument("--semente", type=int, default=2026, help="semente do sorteio (padrão: 2026)")
     argumentos = analisador.parse_args()
 
-    caminho_entrada = argumentos.entrada or localizar_arquivo_bruto()
-    print(f"Lendo: {caminho_entrada}")
-
-    base = ler_base_bruta(caminho_entrada)
+    if argumentos.fonte == "ucimlrepo":
+        print("Baixando a base da UCI (ucimlrepo)...")
+        base = ler_via_ucimlrepo()
+    else:
+        caminho_entrada = argumentos.entrada or localizar_arquivo_bruto()
+        print(f"Lendo: {caminho_entrada}")
+        base = ler_base_bruta(caminho_entrada)
     base = padronizar_colunas(base)
     base = decodificar_categorias(base)
     desenvolvimento, validacao = separar_desenvolvimento_validacao(
@@ -177,6 +224,7 @@ def principal():
     print(f"Desenvolvimento: {len(desenvolvimento)} linhas | taxa do alvo: {desenvolvimento[ALVO].mean():.4f}")
     print(f"Validação: {len(validacao)} linhas | taxa do alvo: {validacao[ALVO].mean():.4f}")
     print(f"Arquivos gravados em {PASTA_DADOS}")
+    print("Lembrete (CC BY 4.0): cite Yeh (2009), DOI 10.24432/C55S3H, e informe as alterações feitas.")
 
 
 if __name__ == "__main__":
