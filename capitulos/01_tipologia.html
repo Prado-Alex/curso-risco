@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Estudos práticos a partir de dados reais e da história fictícia do Banco Data Driven.">
+
+<title>1&nbsp; Capítulo 1: Conhecendo a carteira – Estatística e Ciência de Dados Aplicadas ao Setor Bancário</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 1em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/01_tipologia.html">Módulo 1 · Anatomia dos dados</a></li><li class="breadcrumb-item"><a href="../capitulos/01_tipologia.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Capítulo 1: Conhecendo a carteira</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Estatística e Ciência de Dados Aplicadas ao Setor Bancário</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Apresentação</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Módulo 1 · Anatomia dos dados</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/01_tipologia.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Capítulo 1: Conhecendo a carteira</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#a-pergunta-do-comitê" id="toc-a-pergunta-do-comitê" class="nav-link active" data-scroll-target="#a-pergunta-do-comitê"><span class="header-section-number">1.1</span> A pergunta do comitê</a></li>
+  <li><a href="#aquecimento-oito-clientes-e-uma-tabela-à-mão" id="toc-aquecimento-oito-clientes-e-uma-tabela-à-mão" class="nav-link" data-scroll-target="#aquecimento-oito-clientes-e-uma-tabela-à-mão"><span class="header-section-number">1.2</span> Aquecimento: oito clientes e uma tabela à mão</a></li>
+  <li><a href="#definições-formais-e-tradução-didática" id="toc-definições-formais-e-tradução-didática" class="nav-link" data-scroll-target="#definições-formais-e-tradução-didática"><span class="header-section-number">1.3</span> Definições formais e tradução didática</a>
+  <ul class="collapse">
+  <li><a href="#tipos-de-variável" id="toc-tipos-de-variável" class="nav-link" data-scroll-target="#tipos-de-variável"><span class="header-section-number">1.3.1</span> Tipos de variável</a></li>
+  <li><a href="#população-amostra-parâmetro-e-estatística" id="toc-população-amostra-parâmetro-e-estatística" class="nav-link" data-scroll-target="#população-amostra-parâmetro-e-estatística"><span class="header-section-number">1.3.2</span> População, amostra, parâmetro e estatística</a></li>
+  <li><a href="#tabelas-de-frequência-e-classes" id="toc-tabelas-de-frequência-e-classes" class="nav-link" data-scroll-target="#tabelas-de-frequência-e-classes"><span class="header-section-number">1.3.3</span> Tabelas de frequência e classes</a></li>
+  </ul></li>
+  <li><a href="#implementação-em-python" id="toc-implementação-em-python" class="nav-link" data-scroll-target="#implementação-em-python"><span class="header-section-number">1.4</span> Implementação em Python</a>
+  <ul class="collapse">
+  <li><a href="#carregando-a-base" id="toc-carregando-a-base" class="nav-link" data-scroll-target="#carregando-a-base"><span class="header-section-number">1.4.1</span> Carregando a base</a></li>
+  <li><a href="#classificando-as-colunas" id="toc-classificando-as-colunas" class="nav-link" data-scroll-target="#classificando-as-colunas"><span class="header-section-number">1.4.2</span> Classificando as colunas</a></li>
+  <li><a href="#variáveis-qualitativas-frequências-absoluta-e-relativa" id="toc-variáveis-qualitativas-frequências-absoluta-e-relativa" class="nav-link" data-scroll-target="#variáveis-qualitativas-frequências-absoluta-e-relativa"><span class="header-section-number">1.4.3</span> Variáveis qualitativas: frequências absoluta e relativa</a></li>
+  <li><a href="#variável-ordinal-a-frequência-acumulada" id="toc-variável-ordinal-a-frequência-acumulada" class="nav-link" data-scroll-target="#variável-ordinal-a-frequência-acumulada"><span class="header-section-number">1.4.4</span> Variável ordinal: a frequência acumulada</a></li>
+  <li><a href="#variável-contínua-classes-e-regra-de-sturges" id="toc-variável-contínua-classes-e-regra-de-sturges" class="nav-link" data-scroll-target="#variável-contínua-classes-e-regra-de-sturges"><span class="header-section-number">1.4.5</span> Variável contínua: classes e regra de Sturges</a></li>
+  </ul></li>
+  <li><a href="#leitura-dos-resultados-o-que-isso-diz-sobre-a-carteira" id="toc-leitura-dos-resultados-o-que-isso-diz-sobre-a-carteira" class="nav-link" data-scroll-target="#leitura-dos-resultados-o-que-isso-diz-sobre-a-carteira"><span class="header-section-number">1.5</span> Leitura dos resultados: o que isso diz sobre a carteira</a></li>
+  <li><a href="#qualidade-armadilhas-e-limitações" id="toc-qualidade-armadilhas-e-limitações" class="nav-link" data-scroll-target="#qualidade-armadilhas-e-limitações"><span class="header-section-number">1.6</span> Qualidade, armadilhas e limitações</a></li>
+  <li><a href="#fechamento" id="toc-fechamento" class="nav-link" data-scroll-target="#fechamento"><span class="header-section-number">1.7</span> Fechamento</a>
+  <ul class="collapse">
+  <li><a href="#resumo-em-cinco-pontos" id="toc-resumo-em-cinco-pontos" class="nav-link" data-scroll-target="#resumo-em-cinco-pontos"><span class="header-section-number">1.7.1</span> Resumo em cinco pontos</a></li>
+  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios"><span class="header-section-number">1.7.2</span> Exercícios</a></li>
+  <li><a href="#a-resposta-ao-comitê" id="toc-a-resposta-ao-comitê" class="nav-link" data-scroll-target="#a-resposta-ao-comitê"><span class="header-section-number">1.7.3</span> A resposta ao comitê</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/01_tipologia.html">Módulo 1 · Anatomia dos dados</a></li><li class="breadcrumb-item"><a href="../capitulos/01_tipologia.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Capítulo 1: Conhecendo a carteira</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Capítulo 1: Conhecendo a carteira</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Neste capítulo você vai
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>classificar cada coluna da base como qualitativa (nominal ou ordinal) ou quantitativa (discreta ou contínua), justificando a escolha;</li>
+<li>distinguir população de amostra e parâmetro de estatística, e dizer o que a carteira representa;</li>
+<li>construir tabelas de frequência absoluta, relativa e acumulada;</li>
+<li>agrupar uma variável contínua em classes com a regra de Sturges e ler a tabela resultante.</li>
+</ol>
+<p><strong>Pré-requisitos:</strong> nenhum. <strong>Base de dados:</strong> clientes de cartão de crédito (Taiwan, 2005).</p>
+</div>
+</div>
+<section id="a-pergunta-do-comitê" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="a-pergunta-do-comitê"><span class="header-section-number">1.1</span> A pergunta do comitê</h2>
+<p>Na primeira manhã no Banco Data Driven, Ana Lise (que, como o nome sugere, adora uma boa análise) recebe um arquivo e uma pergunta do Comitê de Crédito: <em>“Quem são nossos clientes?”</em> O arquivo é a carteira de cartões de crédito do banco, com milhares de linhas e quase trinta colunas.</p>
+<p>Ana poderia sair calculando médias, mas aprendeu uma regra de ouro: <strong>antes de qualquer conta, é preciso saber o que cada coluna significa</strong>. Não existe média de “estado civil”, e um status de pagamento igual a 2 não é o dobro de um status igual a 1. Este capítulo é a primeira conversa dela com os dados: classificar cada coluna, entender o que a carteira representa e organizar os clientes em tabelas de frequência.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Nota de origem: a base de cartões
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Os dados vêm do <em>UCI Machine Learning Repository</em> (“Default of Credit Card Clients”) e descrevem clientes de cartão de crédito de um emissor de Taiwan, observados de abril a setembro de 2005, conforme a documentação da base (Yeh e Lien, 2009). Os valores monetários estão em dólares taiwaneses (NT$), e o indicador de inadimplência refere-se ao pagamento do mês seguinte ao período observado.</p>
+<p>É uma base real, mas de outro país e de outra época: ela serve para aprender os métodos, e não para descrever o mercado brasileiro atual.</p>
+</div>
+</div>
+<!-- PROVISÓRIO: conferir a referência de Yeh e Lien (2009) e incluí-la no referencias.bib; confirmar o período e a licença na página da base. -->
+</section>
+<section id="aquecimento-oito-clientes-e-uma-tabela-à-mão" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="aquecimento-oito-clientes-e-uma-tabela-à-mão"><span class="header-section-number">1.2</span> Aquecimento: oito clientes e uma tabela à mão</h2>
+<p>Antes de olhar para a carteira inteira, vamos treinar com oito clientes fictícios. Para cada um, sabemos a escolaridade e quantas vezes o cliente atrasou o pagamento do cartão no último ano.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Cliente</th>
+<th style="text-align: left;">Escolaridade</th>
+<th style="text-align: center;">Atrasos no ano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">universidade</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">ensino médio</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">universidade</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">pós-graduação</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">ensino médio</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">universidade</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">ensino médio</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">universidade</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Contando à mão, a escolaridade resulta em quatro universitários, três clientes com ensino médio e um com pós-graduação. Dividindo cada contagem pelos 8 clientes, obtemos as proporções:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Escolaridade</th>
+<th style="text-align: center;">Contagem (<span class="math inline">\(n_i\)</span>)</th>
+<th style="text-align: center;">Proporção (<span class="math inline">\(f_i\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">universidade</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0,500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ensino médio</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0,375</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pós-graduação</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,125</td>
+</tr>
+</tbody>
+</table>
+<p>Já os atrasos formam uma sequência ordenada (0, 1, 2, 3), o que permite perguntar “quantos clientes têm <em>até</em> tantos atrasos?”. É a frequência acumulada:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Atrasos</th>
+<th style="text-align: center;"><span class="math inline">\(n_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(f_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(N_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(f_i^{ac}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0,500</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0,500</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0,250</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0,750</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,125</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0,875</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,125</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1,000</td>
+</tr>
+</tbody>
+</table>
+<p>Com tão poucos clientes, a conferência é visual: basta comparar cada contagem com a tabela original. Dois testes rápidos valem para qualquer tabela de frequências: a soma das contagens (<span class="math inline">\(n_i\)</span>) tem de ser igual ao total de clientes (4 + 3 + 1 = 8, e 4 + 2 + 1 + 1 = 8), e a última frequência acumulada (<span class="math inline">\(N_i\)</span>) tem de ser igual a esse mesmo total. Com a carteira inteira, milhares de linhas, esse tipo de conferência deixa de caber nos olhos, e é aí que o computador entra.</p>
+</section>
+<section id="definições-formais-e-tradução-didática" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="definições-formais-e-tradução-didática"><span class="header-section-number">1.3</span> Definições formais e tradução didática</h2>
+<section id="tipos-de-variável" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="tipos-de-variável"><span class="header-section-number">1.3.1</span> Tipos de variável</h3>
+<p>Uma <strong>variável</strong> é uma característica que observamos em cada cliente e que pode variar de um para outro. O primeiro passo da análise é saber <em>de que tipo</em> ela é, porque o tipo determina o que podemos calcular. Os livros-base começam dividindo as variáveis em dois grandes grupos.</p>
+<div id="def-qualitativa-quantitativa" class="theorem definition">
+<p><span class="theorem-title"><strong>Definição 1.1 (Variáveis qualitativas e quantitativas)</strong></span> &nbsp;</p>
+<blockquote class="blockquote">
+<p>“As variáveis não métricas ou qualitativas representam características de um indivíduo, objeto ou elemento que não podem ser medidas ou quantificadas; as respostas são dadas em categorias.” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 7</a>)</span></p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“Já as variáveis métricas ou quantitativas representam características de um indivíduo, objeto ou elemento resultantes de uma contagem (conjunto finito de valores) ou de uma mensuração (conjunto infinito de valores).” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 8</a>)</span></p>
+</blockquote>
+</div>
+<p>Cada grupo se subdivide. Nas qualitativas, o que importa é a escala em que as categorias são registradas.</p>
+<div id="def-escalas-qualitativas" class="theorem definition">
+<p><span class="theorem-title"><strong>Definição 1.2 (Escalas nominal e ordinal)</strong></span> &nbsp;</p>
+<blockquote class="blockquote">
+<p>“A escala nominal classifica as unidades em classes ou categorias em relação à característica representada, não estabelecendo qualquer relação de grandeza ou de ordem.” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 10</a>)</span></p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“Uma variável não métrica em escala ordinal classifica as unidades em classes ou categorias em relação à característica representada, estabelecendo uma relação de ordem entre as unidades das diferentes categorias.” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 13</a>)</span></p>
+</blockquote>
+</div>
+<p>Nas quantitativas, a distinção é entre o que se conta e o que se mede.</p>
+<div id="def-discreta-continua" class="theorem definition">
+<p><span class="theorem-title"><strong>Definição 1.3 (Variáveis discretas e contínuas)</strong></span> &nbsp;</p>
+<blockquote class="blockquote">
+<p>“As variáveis discretas podem assumir um conjunto finito ou enumerável de valores que são provenientes, frequentemente, de uma contagem, por exemplo, o número de filhos (0, 1, 2, … ).” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 9</a>)</span></p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“Já as variáveis contínuas assumem valores pertencentes a um intervalo de números reais, por exemplo, peso ou renda de um indivíduo.” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 9</a>)</span></p>
+</blockquote>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Tradução didática
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Os autores também chamam as qualitativas de “não métricas” e as quantitativas de “métricas”; neste livro, usamos qualitativa e quantitativa. Para classificar uma coluna, bastam duas perguntas:</p>
+<ol type="1">
+<li><em>Faz sentido fazer contas com os valores</em> (somar, tirar a média)? Se sim, a variável é <strong>quantitativa</strong>. Se os valores são apenas rótulos de categorias, é <strong>qualitativa</strong>.</li>
+<li><em>E o segundo passo?</em> Nas qualitativas, pergunte se uma categoria pode vir antes da outra: se sim, a variável é <strong>ordinal</strong>; se não, <strong>nominal</strong>. Nas quantitativas, pergunte se o valor vem de uma contagem (<strong>discreta</strong>) ou de uma medição (<strong>contínua</strong>).</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Como reconhecer</th>
+<th style="text-align: left;">Exemplo na carteira</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Qualitativa nominal</td>
+<td style="text-align: left;">Categorias sem ordem</td>
+<td style="text-align: left;">sexo, estado civil</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qualitativa ordinal</td>
+<td style="text-align: left;">Categorias com ordem, mas sem distância medida</td>
+<td style="text-align: left;">escolaridade, status de pagamento</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quantitativa discreta</td>
+<td style="text-align: left;">Resulta de contagem</td>
+<td style="text-align: left;">idade em anos completos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quantitativa contínua</td>
+<td style="text-align: left;">Resulta de medição</td>
+<td style="text-align: left;">limite de crédito, valor da fatura</td>
+</tr>
+</tbody>
+</table>
+<p>No crédito, essa classificação importa porque os bancos adoram códigos numéricos. Um “2” pode ser a idade de uma conta, um número de atrasos ou o código de uma categoria, e cada um desses “2” pede um tratamento diferente. Os próprios autores lembram que os números atribuídos às categorias de uma variável ordinal servem apenas para classificar e ordenar.</p>
+</div>
+</div>
+</section>
+<section id="população-amostra-parâmetro-e-estatística" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="população-amostra-parâmetro-e-estatística"><span class="header-section-number">1.3.2</span> População, amostra, parâmetro e estatística</h3>
+<p>Quando fazemos uma pergunta sobre clientes, quase sempre queremos falar de um grupo maior do que aquele cujos dados temos em mãos. Dois conceitos formalizam essa diferença.</p>
+<div id="def-populacao-amostra" class="theorem definition">
+<p><span class="theorem-title"><strong>Definição 1.4 (População e amostra)</strong></span> &nbsp;</p>
+<blockquote class="blockquote">
+<p>“População é o conjunto de todos os elementos ou resultados sob investigação.” <span class="citation" data-cites="bussab2010">(<a href="#ref-bussab2010" role="doc-biblioref">Morettin; Bussab, 2010, p. 262</a>)</span></p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“Amostra é qualquer subconjunto da população.” <span class="citation" data-cites="bussab2010">(<a href="#ref-bussab2010" role="doc-biblioref">Morettin; Bussab, 2010, p. 262</a>)</span></p>
+</blockquote>
+</div>
+<p>As medidas que descrevem cada um desses conjuntos também têm nomes próprios.</p>
+<div id="def-parametro-estatistica" class="theorem definition">
+<p><span class="theorem-title"><strong>Definição 1.5 (Parâmetro e estatística)</strong></span> &nbsp;</p>
+<blockquote class="blockquote">
+<p>“Um parâmetro é uma medida usada para descrever uma característica da população.” <span class="citation" data-cites="bussab2010">(<a href="#ref-bussab2010" role="doc-biblioref">Morettin; Bussab, 2010, p. 272</a>)</span></p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“Uma estatística é uma característica da amostra, ou seja, uma estatística <span class="math inline">\(T\)</span> é uma função de <span class="math inline">\(X_1, X_2, \dots, X_n\)</span>.” <span class="citation" data-cites="bussab2010">(<a href="#ref-bussab2010" role="doc-biblioref">Morettin; Bussab, 2010, p. 271</a>)</span></p>
+</blockquote>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Tradução didática
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A população é o grupo sobre o qual queremos falar; a amostra é o pedaço dele que realmente observamos. Tudo o que calculamos na amostra (uma média, uma proporção) é uma <strong>estatística</strong>. O valor correspondente na população, quase sempre desconhecido, é o <strong>parâmetro</strong>. O restante do curso é, em boa medida, a arte de usar estatísticas para tirar conclusões honestas sobre parâmetros.</p>
+<p>Usaremos <span class="math inline">\(N\)</span> para o tamanho da população e <span class="math inline">\(n\)</span> para o da amostra, com letras gregas para os parâmetros e letras latinas (ou com acento circunflexo) para as estatísticas correspondentes. Por convenção do curso, letras maiúsculas designam variáveis aleatórias e minúsculas, valores já observados, e é por isso que escrevemos <span class="math inline">\(\bar{x}\)</span> e <span class="math inline">\(s^2\)</span> para os valores calculados na amostra.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Característica</th>
+<th style="text-align: center;">Parâmetro (população)</th>
+<th style="text-align: center;">Estatística (amostra)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Média</td>
+<td style="text-align: center;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variância</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma^2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Proporção</td>
+<td style="text-align: center;"><span class="math inline">\(p\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\hat{p}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>E a nossa carteira: é população ou amostra? Depende da pergunta do comitê. Se Ana Lise quisesse falar <em>apenas</em> dos clientes dessa base, naquele período, e a base cobrisse todos eles, os números seriam parâmetros. Mas o comitê quer decidir sobre clientes que ainda vão chegar, e a documentação da base não detalha como esses clientes foram selecionados. Por isso, neste curso tratamos a base como uma <strong>amostra</strong>, e os números calculados como <strong>estatísticas</strong>.</p>
+</section>
+<section id="tabelas-de-frequência-e-classes" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="tabelas-de-frequência-e-classes"><span class="header-section-number">1.3.3</span> Tabelas de frequência e classes</h3>
+<p>Resumir milhares de linhas em uma tabela é a forma mais simples de ver como os clientes se distribuem. Os livros-base definem três tipos de frequência.</p>
+<div id="def-frequencias" class="theorem definition">
+<p><span class="theorem-title"><strong>Definição 1.6 (Frequências absoluta, relativa e acumulada)</strong></span> &nbsp;</p>
+<blockquote class="blockquote">
+<p>“Frequência absoluta (<span class="math inline">\(F_i\)</span>): número de ocorrências de cada elemento i na amostra.” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 23</a>)</span></p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“Frequência relativa (<span class="math inline">\(Fr_i\)</span>): porcentagem relativa à frequência absoluta.” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 23</a>)</span></p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“Frequência acumulada (<span class="math inline">\(F_i^{ac}\)</span>): soma de todas as ocorrências até o elemento analisado.” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 23</a>)</span></p>
+</blockquote>
+</div>
+<p>Para evitar confusão entre os símbolos dos livros, o curso adota <span class="math inline">\(n_i\)</span> (absoluta), <span class="math inline">\(f_i\)</span> (relativa), <span class="math inline">\(N_i\)</span> (acumulada) e <span class="math inline">\(f_i^{ac}\)</span> (relativa acumulada), para uma tabela com <span class="math inline">\(n\)</span> observações:</p>
+<p><span id="eq-frequencias"><span class="math display">\[
+f_i = \frac{n_i}{n}, \qquad N_i = \sum_{j=1}^{i} n_j, \qquad f_i^{ac} = \frac{N_i}{n}
+\tag{1.1}\]</span></span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Notação nos livros
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A frequência absoluta é <span class="math inline">\(F_i\)</span> em Fávero e Belfiore <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">2017</a>)</span> e <span class="math inline">\(n_i\)</span> em Morettin e Bussab <span class="citation" data-cites="bussab2010">(<a href="#ref-bussab2010" role="doc-biblioref">2010</a>)</span>. A relativa é <span class="math inline">\(Fr_i\)</span> no primeiro e <span class="math inline">\(f_i = n_i/n\)</span> no segundo. A acumulada é <span class="math inline">\(F_i^{ac}\)</span> no primeiro e <span class="math inline">\(N_i\)</span> no segundo. A relativa acumulada aparece como <span class="math inline">\(Fr_i^{ac}\)</span> em Fávero e Belfiore, e o curso a representa por <span class="math inline">\(f_i^{ac}\)</span>.</p>
+</div>
+</div>
+<p>Quando a variável é contínua, quase nenhum valor se repete, e uma tabela de frequências por valor seria inútil. A saída é agrupar os valores em <strong>classes</strong>. A pergunta é: quantas?</p>
+<div id="def-sturges" class="theorem definition">
+<p><span class="theorem-title"><strong>Definição 1.7 (Regra de Sturges)</strong></span> &nbsp;</p>
+<blockquote class="blockquote">
+<p>“Expressão de Sturges <span class="math inline">\(\Rightarrow k = 1 + 3{,}3 \cdot \log(n)\)</span> […] em que <span class="math inline">\(n\)</span> é o tamanho da amostra. O valor de <span class="math inline">\(k\)</span> deve ser um número inteiro.” <span class="citation" data-cites="favero2017">(<a href="#ref-favero2017" role="doc-biblioref">Fávero; Belfiore, 2017, p. 24</a>)</span></p>
+</blockquote>
+</div>
+<p>Com <span class="math inline">\(\log_{10}\)</span> indicando o logaritmo na base 10, a regra fica:</p>
+<p><span id="eq-sturges"><span class="math display">\[
+k = 1 + 3{,}3 \cdot \log_{10}(n), \qquad \text{arredondado ao inteiro mais próximo}
+\tag{1.2}\]</span></span></p>
+<p>O livro exige que <span class="math inline">\(k\)</span> seja inteiro, mas não indica como arredondar; o curso arredonda ao inteiro mais próximo. A largura de cada classe é <span class="math inline">\(h = (x_{\max} - x_{\min})/k\)</span>.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Tradução didática
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A frequência absoluta é simplesmente contar. A relativa é contar <em>em proporção ao total</em>, o que permite comparar grupos de tamanhos diferentes. A acumulada responde “quantos clientes há até aqui?” e <strong>só faz sentido quando há ordem</strong> entre as categorias.</p>
+<p>Já a regra de Sturges é um ponto de partida para decidir em quantas faixas dividir uma variável contínua: poucas faixas escondem a forma dos dados, e muitas a transformam em poeira. Ela não é uma lei, e sim uma sugestão razoável.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="implementação-em-python" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="implementação-em-python"><span class="header-section-number">1.4</span> Implementação em Python</h2>
+<p>Nesta seção, o código é <strong>linear</strong>: cada célula faz uma coisa e usa o resultado da anterior. Sempre que possível, o mesmo cálculo é feito em três degraus: primeiro <strong>pela fórmula</strong>, depois <strong>com a biblioteca</strong> e, por fim, uma <strong>conferência</strong> de que os resultados coincidem.</p>
+<section id="carregando-a-base" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="carregando-a-base"><span class="header-section-number">1.4.1</span> Carregando a base</h3>
+<p>Ana Lise abre o arquivo da carteira. Repare que esta é a base de desenvolvimento: uma parte dos clientes foi reservada, sem ser usada até o Módulo 5, para avaliar modelos com dados que nunca foram vistos.</p>
+<div id="configuracao" class="cell">
+<details class="code-fold">
+<summary>Ver configuração inicial</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Markdown</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Caminho da base preparada, relativo à raiz do projeto</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>pasta_atual <span class="op">=</span> Path.cwd()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>pasta_projeto <span class="op">=</span> pasta_atual.parent <span class="cf">if</span> pasta_atual.name <span class="op">==</span> <span class="st">"capitulos"</span> <span class="cf">else</span> pasta_atual</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>caminho_base <span class="op">=</span> pasta_projeto <span class="op">/</span> <span class="st">"dados"</span> <span class="op">/</span> <span class="st">"credito_cartoes.csv"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Estilo dos gráficos</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.figsize"</span>: (<span class="dv">7</span>, <span class="dv">4</span>),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="carregar-base" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>carteira <span class="op">=</span> pd.read_csv(caminho_base)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>carteira.head()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="resumo-dimensoes" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>quantidade_clientes <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>carteira<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">:,}</span><span class="ss">"</span>.replace(<span class="st">","</span>, <span class="st">"."</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>quantidade_colunas <span class="op">=</span> carteira.shape[<span class="dv">1</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Markdown(<span class="ss">f"A carteira tem **</span><span class="sc">{</span>quantidade_clientes<span class="sc">}</span><span class="ss">** clientes (linhas) e **</span><span class="sc">{</span>quantidade_colunas<span class="sc">}</span><span class="ss">** colunas."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="classificando-as-colunas" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="classificando-as-colunas"><span class="header-section-number">1.4.2</span> Classificando as colunas</h3>
+<p>Com as definições em mãos, Ana Lise classifica cada coluna, justificando. Essa tabela é o primeiro entregável da análise.</p>
+<div id="tbl-classificacao" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-classificacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;1.1: Classificação das colunas da base de cartões.
+</figcaption>
+<div aria-describedby="tbl-classificacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>classificacao <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Coluna"</span>: [</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"id_cliente"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"sexo"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"escolaridade"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"estado_civil"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"idade"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"limite_credito"</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"status_pagamento_1 a _6"</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"valor_fatura_1 a _6"</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"valor_pago_1 a _6"</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"inadimplencia_proximo_mes"</span>,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Classificação"</span>: [</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Qualitativa nominal"</span>,</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Qualitativa nominal"</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Qualitativa ordinal"</span>,</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Qualitativa nominal"</span>,</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Quantitativa discreta"</span>,</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Quantitativa contínua"</span>,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Qualitativa ordinal"</span>,</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Quantitativa contínua"</span>,</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Quantitativa contínua"</span>,</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Qualitativa nominal"</span>,</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Justificativa"</span>: [</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Apenas identifica o cliente; não mede nada."</span>,</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Categorias sem ordem."</span>,</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Há ordem (ensino médio, universidade, pós-graduação), mas a categoria “outros” não tem posição nela."</span>,</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Categorias sem ordem."</span>,</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Anos completos, uma contagem de anos."</span>,</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Valor monetário, uma grandeza medida."</span>,</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">"O número codifica uma situação (em dia, atraso de um mês, de dois meses...). Não é uma medida."</span>,</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Valor monetário, uma grandeza medida."</span>,</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Valor monetário, uma grandeza medida."</span>,</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Os números 0 e 1 são rótulos (1 = inadimplente), e não quantidades."</span>,</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>classificacao</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</figure>
+</div>
+<p>Existe um contraste instrutivo com o que o <code>pandas</code> informa. O tipo do <code>pandas</code> diz <em>como o dado está armazenado</em>, e não <em>o que ele significa</em>.</p>
+<div id="tipos-pandas" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>colunas_exemplo <span class="op">=</span> [<span class="st">"sexo"</span>, <span class="st">"escolaridade"</span>, <span class="st">"idade"</span>, <span class="st">"limite_credito"</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"status_pagamento_1"</span>, <span class="st">"inadimplencia_proximo_mes"</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>carteira[colunas_exemplo].dtypes.to_frame(<span class="st">"tipo no pandas"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Repare que <code>status_pagamento_1</code> e <code>inadimplencia_proximo_mes</code> são armazenadas como números inteiros, mas são <strong>qualitativas</strong>. Se pedíssemos a média de <code>status_pagamento_1</code>, o <code>pandas</code> responderia sem reclamar, e o resultado não teria nenhum sentido. Quem conhece o significado da coluna é o analista.</p>
+</section>
+<section id="variáveis-qualitativas-frequências-absoluta-e-relativa" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="variáveis-qualitativas-frequências-absoluta-e-relativa"><span class="header-section-number">1.4.3</span> Variáveis qualitativas: frequências absoluta e relativa</h3>
+<p>Vamos construir a tabela de frequências da escolaridade, nos três degraus.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Pela fórmula</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Com a biblioteca</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Conferência</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="escolaridade-formula" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(carteira)                                                      <span class="co"># tamanho da amostra</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>freq_absoluta_escolaridade <span class="op">=</span> carteira[<span class="st">"escolaridade"</span>].value_counts()  <span class="co"># n_i: contagem por categoria</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>freq_relativa_escolaridade <span class="op">=</span> freq_absoluta_escolaridade <span class="op">/</span> n           <span class="co"># f_i = n_i / n</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>tabela_escolaridade <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"n_i"</span>: freq_absoluta_escolaridade,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f_i"</span>: freq_relativa_escolaridade,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f_i (%)"</span>: freq_relativa_escolaridade <span class="op">*</span> <span class="dv">100</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>tabela_escolaridade.index.name <span class="op">=</span> <span class="st">"Escolaridade"</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>(tabela_escolaridade.style</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">4</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">2</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>, subset<span class="op">=</span>[<span class="st">"f_i (%)"</span>]))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="escolaridade-biblioteca" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>freq_absoluta_biblioteca <span class="op">=</span> carteira[<span class="st">"escolaridade"</span>].value_counts()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>freq_relativa_biblioteca <span class="op">=</span> carteira[<span class="st">"escolaridade"</span>].value_counts(normalize<span class="op">=</span><span class="va">True</span>)   <span class="co"># já divide por n</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>tabela_biblioteca <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"n_i"</span>: freq_absoluta_biblioteca,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f_i"</span>: freq_relativa_biblioteca,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>tabela_biblioteca.index.name <span class="op">=</span> <span class="st">"Escolaridade"</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>tabela_biblioteca.style.<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">4</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="escolaridade-conferencia" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>absolutas_iguais <span class="op">=</span> np.array_equal(freq_absoluta_escolaridade.sort_index().to_numpy(),</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                                  freq_absoluta_biblioteca.sort_index().to_numpy())</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>relativas_iguais <span class="op">=</span> np.allclose(freq_relativa_escolaridade.sort_index().to_numpy(),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>                               freq_relativa_biblioteca.sort_index().to_numpy())</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>soma_relativas <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>freq_relativa_escolaridade<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.4f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Frequências absolutas iguais?"</span>, <span class="st">"sim"</span> <span class="cf">if</span> absolutas_iguais <span class="cf">else</span> <span class="st">"não"</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Frequências relativas iguais?"</span>, <span class="st">"sim"</span> <span class="cf">if</span> relativas_iguais <span class="cf">else</span> <span class="st">"não"</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Soma das frequências relativas:"</span>, soma_relativas)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>Os dois caminhos coincidem (confira as mensagens acima), e a soma das frequências relativas é 1, como deve ser: cada cliente está em exatamente uma categoria. Um gráfico de barras ajuda a enxergar a composição.</p>
+<div id="fig-barras-escolaridade" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-barras-escolaridade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>figura, eixo <span class="op">=</span> plt.subplots()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>eixo.barh(freq_relativa_escolaridade.index.to_numpy(), freq_relativa_escolaridade.to_numpy() <span class="op">*</span> <span class="dv">100</span>, color<span class="op">=</span><span class="st">"#4C72B0"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>eixo.invert_yaxis()</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>eixo.set_title(<span class="st">"Clientes por escolaridade"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>eixo.set_xlabel(<span class="st">"Percentual de clientes (%)"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>eixo.set_ylabel(<span class="st">"Escolaridade"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-barras-escolaridade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.1
+</figcaption>
+</figure>
+</div>
+<p>O mesmo raciocínio vale para as demais variáveis qualitativas. Veja o sexo, o estado civil e a variável de interesse do banco, a inadimplência no mês seguinte (1 = inadimplente).</p>
+<div id="tbl-sexo" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;1.2: Distribuição dos clientes por sexo.
+</figcaption>
+<div aria-describedby="tbl-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>freq_absoluta_sexo <span class="op">=</span> carteira[<span class="st">"sexo"</span>].value_counts()</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>tabela_sexo <span class="op">=</span> pd.DataFrame({<span class="st">"n_i"</span>: freq_absoluta_sexo, <span class="st">"f_i"</span>: freq_absoluta_sexo <span class="op">/</span> n})</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>tabela_sexo.index.name <span class="op">=</span> <span class="st">"Sexo"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>tabela_sexo.style.<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">4</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</figure>
+</div>
+<div id="tbl-estado-civil" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-estado-civil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;1.3: Distribuição dos clientes por estado civil.
+</figcaption>
+<div aria-describedby="tbl-estado-civil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>freq_absoluta_estado_civil <span class="op">=</span> carteira[<span class="st">"estado_civil"</span>].value_counts()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>tabela_estado_civil <span class="op">=</span> pd.DataFrame({<span class="st">"n_i"</span>: freq_absoluta_estado_civil, <span class="st">"f_i"</span>: freq_absoluta_estado_civil <span class="op">/</span> n})</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>tabela_estado_civil.index.name <span class="op">=</span> <span class="st">"Estado civil"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>tabela_estado_civil.style.<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">4</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</figure>
+</div>
+<div id="tbl-inadimplencia" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inadimplencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;1.4: Distribuição dos clientes pela inadimplência no mês seguinte (1 = inadimplente).
+</figcaption>
+<div aria-describedby="tbl-inadimplencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>freq_absoluta_alvo <span class="op">=</span> carteira[<span class="st">"inadimplencia_proximo_mes"</span>].value_counts().sort_index()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>freq_relativa_alvo <span class="op">=</span> freq_absoluta_alvo <span class="op">/</span> n</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>tabela_alvo <span class="op">=</span> pd.DataFrame({<span class="st">"n_i"</span>: freq_absoluta_alvo, <span class="st">"f_i"</span>: freq_relativa_alvo})</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>tabela_alvo.index.name <span class="op">=</span> <span class="st">"Inadimplência"</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>tabela_alvo.style.<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">4</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</figure>
+</div>
+</section>
+<section id="variável-ordinal-a-frequência-acumulada" class="level3" data-number="1.4.4">
+<h3 data-number="1.4.4" class="anchored" data-anchor-id="variável-ordinal-a-frequência-acumulada"><span class="header-section-number">1.4.4</span> Variável ordinal: a frequência acumulada</h3>
+<p>A frequência acumulada exige ordem. O status de pagamento do mês mais recente (<code>status_pagamento_1</code>) é ordinal, e, por isso, aqui a pergunta “quantos clientes estão <em>até</em> certo status?” faz sentido.</p>
+<div id="tbl-status-pagamento" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-status-pagamento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;1.5: Distribuição dos clientes pelo status de pagamento do mês mais recente.
+</figcaption>
+<div aria-describedby="tbl-status-pagamento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>freq_absoluta_status <span class="op">=</span> carteira[<span class="st">"status_pagamento_1"</span>].value_counts().sort_index()   <span class="co"># n_i, em ordem crescente do código</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>freq_relativa_status <span class="op">=</span> freq_absoluta_status <span class="op">/</span> n                                     <span class="co"># f_i = n_i / n</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>freq_acumulada_status <span class="op">=</span> freq_absoluta_status.cumsum()                              <span class="co"># N_i = n_1 + ... + n_i</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>freq_relativa_acumulada_status <span class="op">=</span> freq_acumulada_status <span class="op">/</span> n                         <span class="co"># f_i^ac = N_i / n</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>tabela_status <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"n_i"</span>: freq_absoluta_status,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f_i"</span>: freq_relativa_status,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"N_i"</span>: freq_acumulada_status,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f_i^ac"</span>: freq_relativa_acumulada_status,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>tabela_status.index.name <span class="op">=</span> <span class="st">"Status de pagamento"</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>(tabela_status.style</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">4</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">format</span>(thousands<span class="op">=</span><span class="st">"."</span>, subset<span class="op">=</span>[<span class="st">"n_i"</span>, <span class="st">"N_i"</span>]))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</figure>
+</div>
+<div id="status-conferencia" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>ultimo_acumulado_igual_a_n <span class="op">=</span> freq_acumulada_status.iloc[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> n</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>ultimo_relativo_igual_a_um <span class="op">=</span> np.isclose(freq_relativa_acumulada_status.iloc[<span class="op">-</span><span class="dv">1</span>], <span class="fl">1.0</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>valores_encontrados <span class="op">=</span> np.sort(carteira[<span class="st">"status_pagamento_1"</span>].unique())</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Último N_i igual ao total de clientes?"</span>, <span class="st">"sim"</span> <span class="cf">if</span> ultimo_acumulado_igual_a_n <span class="cf">else</span> <span class="st">"não"</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Último f_i^ac igual a 1?"</span>, <span class="st">"sim"</span> <span class="cf">if</span> ultimo_relativo_igual_a_um <span class="cf">else</span> <span class="st">"não"</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Códigos de status encontrados:"</span>, valores_encontrados)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Toda tabela acumulada termina no total de clientes (e a relativa acumulada, em 1). Esse é um ótimo teste rápido para detectar erros de construção.</p>
+</section>
+<section id="variável-contínua-classes-e-regra-de-sturges" class="level3" data-number="1.4.5">
+<h3 data-number="1.4.5" class="anchored" data-anchor-id="variável-contínua-classes-e-regra-de-sturges"><span class="header-section-number">1.4.5</span> Variável contínua: classes e regra de Sturges</h3>
+<p>O limite de crédito é uma variável contínua: poucos clientes têm exatamente o mesmo valor, e uma tabela por valor seria enorme. Vamos agrupar em classes. Primeiro, quantas?</p>
+<div id="sturges-calculo" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(carteira)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>k_livro <span class="op">=</span> <span class="bu">int</span>(<span class="bu">round</span>(<span class="dv">1</span> <span class="op">+</span> <span class="fl">3.3</span> <span class="op">*</span> np.log10(n)))                                       <span class="co"># fórmula do livro (log na base 10)</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>k_logaritmo_natural <span class="op">=</span> <span class="bu">int</span>(<span class="bu">round</span>(<span class="dv">1</span> <span class="op">+</span> <span class="fl">3.3</span> <span class="op">*</span> np.log(n)))                             <span class="co"># erro comum: np.log é logaritmo natural</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>k_numpy <span class="op">=</span> <span class="bu">len</span>(np.histogram_bin_edges(carteira[<span class="st">"limite_credito"</span>], bins<span class="op">=</span><span class="st">"sturges"</span>)) <span class="op">-</span> <span class="dv">1</span>   <span class="co"># versão do NumPy</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>comparacao_sturges <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Versão"</span>: [</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Livro: 1 + 3,3 · log10(n)"</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Erro comum: 1 + 3,3 · ln(n)"</span>,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"NumPy: bins='sturges'"</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Número de classes (k)"</span>: [k_livro, k_logaritmo_natural, k_numpy],</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>comparacao_sturges</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>As versões podem dar números diferentes de classes, e a segunda destoa muito das outras. Ela é um erro clássico: no Python, <code>np.log</code> calcula o logaritmo <strong>natural</strong>, e o livro usa a base 10, que é <code>np.log10</code>. A terceira é uma variante da regra implementada pelo próprio NumPy. Neste curso, adotamos a versão do livro, <span class="math inline">\(k\)</span> = <code>k_livro</code>.</p>
+<p>Agora, as classes em si, nos três degraus. Trabalharemos em milhares de NT$, para deixar os números mais legíveis.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Pela fórmula</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Com a biblioteca</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Conferência</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div id="classes-formula" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>limite_em_milhares <span class="op">=</span> carteira[<span class="st">"limite_credito"</span>] <span class="op">/</span> <span class="dv">1000</span>          <span class="co"># milhares de NT$</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>minimo <span class="op">=</span> limite_em_milhares.<span class="bu">min</span>()</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>maximo <span class="op">=</span> limite_em_milhares.<span class="bu">max</span>()</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>largura_classe <span class="op">=</span> (maximo <span class="op">-</span> minimo) <span class="op">/</span> k_livro                     <span class="co"># h = (máximo - mínimo) / k</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>limites_classes <span class="op">=</span> np.linspace(minimo, maximo, k_livro <span class="op">+</span> <span class="dv">1</span>)       <span class="co"># limites das k classes</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>classes <span class="op">=</span> pd.cut(limite_em_milhares, bins<span class="op">=</span>limites_classes, include_lowest<span class="op">=</span><span class="va">True</span>)   <span class="co"># classes (a, b]</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>freq_absoluta_classes <span class="op">=</span> classes.value_counts(sort<span class="op">=</span><span class="va">False</span>)          <span class="co"># n_i</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>freq_relativa_classes <span class="op">=</span> freq_absoluta_classes <span class="op">/</span> n                 <span class="co"># f_i</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>freq_acumulada_classes <span class="op">=</span> freq_absoluta_classes.cumsum()           <span class="co"># N_i</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>freq_relativa_acumulada_classes <span class="op">=</span> freq_acumulada_classes <span class="op">/</span> n      <span class="co"># f_i^ac</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>rotulos_classes <span class="op">=</span> (pd.Series(np.<span class="bu">round</span>(limites_classes[:<span class="op">-</span><span class="dv">1</span>], <span class="dv">1</span>)).astype(<span class="bu">str</span>) <span class="op">+</span> <span class="st">" a "</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>                   <span class="op">+</span> pd.Series(np.<span class="bu">round</span>(limites_classes[<span class="dv">1</span>:], <span class="dv">1</span>)).astype(<span class="bu">str</span>)).<span class="bu">str</span>.replace(<span class="st">"."</span>, <span class="st">","</span>, regex<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>tabela_classes <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"n_i"</span>: freq_absoluta_classes.to_numpy(),</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f_i"</span>: freq_relativa_classes.to_numpy(),</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"N_i"</span>: freq_acumulada_classes.to_numpy(),</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f_i^ac"</span>: freq_relativa_acumulada_classes.to_numpy(),</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>rotulos_classes)</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>tabela_classes.index.name <span class="op">=</span> <span class="st">"Classe de limite (milhares de NT$)"</span></span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>(tabela_classes.style</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">4</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>)</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">format</span>(thousands<span class="op">=</span><span class="st">"."</span>, subset<span class="op">=</span>[<span class="st">"n_i"</span>, <span class="st">"N_i"</span>]))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div id="classes-biblioteca" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>classes_biblioteca <span class="op">=</span> pd.cut(limite_em_milhares, bins<span class="op">=</span>k_livro, precision<span class="op">=</span><span class="dv">1</span>)   <span class="co"># o pandas calcula os limites</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>freq_absoluta_classes_biblioteca <span class="op">=</span> classes_biblioteca.value_counts(sort<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>limites_esquerdos <span class="op">=</span> np.<span class="bu">round</span>(classes_biblioteca.cat.categories.left.to_numpy(), <span class="dv">1</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>limites_direitos <span class="op">=</span> np.<span class="bu">round</span>(classes_biblioteca.cat.categories.right.to_numpy(), <span class="dv">1</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>rotulos_biblioteca <span class="op">=</span> (pd.Series(limites_esquerdos).astype(<span class="bu">str</span>) <span class="op">+</span> <span class="st">" a "</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>                      <span class="op">+</span> pd.Series(limites_direitos).astype(<span class="bu">str</span>)).<span class="bu">str</span>.replace(<span class="st">"."</span>, <span class="st">","</span>, regex<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>tabela_classes_biblioteca <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"n_i"</span>: freq_absoluta_classes_biblioteca.to_numpy(),</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"f_i"</span>: freq_absoluta_classes_biblioteca.to_numpy() <span class="op">/</span> n,</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>rotulos_biblioteca)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>tabela_classes_biblioteca.index.name <span class="op">=</span> <span class="st">"Classe de limite (milhares de NT$)"</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>tabela_classes_biblioteca.style.<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">4</span>, decimal<span class="op">=</span><span class="st">","</span>, thousands<span class="op">=</span><span class="st">"."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<div id="classes-conferencia" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>contagens_formula <span class="op">=</span> freq_absoluta_classes.to_numpy()</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>contagens_biblioteca <span class="op">=</span> freq_absoluta_classes_biblioteca.to_numpy()</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>classes_iguais <span class="op">=</span> np.array_equal(contagens_formula, contagens_biblioteca)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>maior_diferenca <span class="op">=</span> <span class="bu">int</span>(np.<span class="bu">abs</span>(contagens_formula <span class="op">-</span> contagens_biblioteca).<span class="bu">max</span>())</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Contagens por classe iguais nos dois métodos?"</span>, <span class="st">"sim"</span> <span class="cf">if</span> classes_iguais <span class="cf">else</span> <span class="st">"não"</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Maior diferença absoluta em uma classe:"</span>, maior_diferenca)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Soma das contagens (fórmula) igual a n?"</span>, <span class="st">"sim"</span> <span class="cf">if</span> contagens_formula.<span class="bu">sum</span>() <span class="op">==</span> n <span class="cf">else</span> <span class="st">"não"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>Em ambos os casos, cada classe <strong>inclui o limite superior</strong>, no formato <span class="math inline">\((a, b]\)</span>, e o menor valor da base pertence à primeira classe. Quando as contagens coincidem, ótimo. Quando diferem em poucos clientes, a causa costuma ser o ajuste de 0,1% que o <code>pandas</code> faz no limite inferior quando recebe apenas o número de classes. Em ambos os casos, o histograma conta a mesma história.</p>
+<div id="fig-histograma-limite" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-histograma-limite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>figura, eixo <span class="op">=</span> plt.subplots()</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>eixo.hist(limite_em_milhares, bins<span class="op">=</span>limites_classes, color<span class="op">=</span><span class="st">"#4C72B0"</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>eixo.set_title(<span class="st">"Distribuição do limite de crédito"</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>eixo.set_xlabel(<span class="st">"Limite de crédito (milhares de NT$)"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>eixo.set_ylabel(<span class="st">"Quantidade de clientes"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-histograma-limite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.2
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="leitura-dos-resultados-o-que-isso-diz-sobre-a-carteira" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="leitura-dos-resultados-o-que-isso-diz-sobre-a-carteira"><span class="header-section-number">1.5</span> Leitura dos resultados: o que isso diz sobre a carteira</h2>
+<p>Com as tabelas prontas, Ana Lise já consegue responder, em números, a primeira parte da pergunta do comitê.</p>
+<div id="leitura-negocio" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>categoria_mais_comum <span class="op">=</span> freq_relativa_escolaridade.index[<span class="dv">0</span>]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>percentual_categoria <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>freq_relativa_escolaridade<span class="sc">.</span>iloc[<span class="dv">0</span>] <span class="op">*</span> <span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>taxa_inadimplencia <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>freq_relativa_alvo<span class="sc">.</span>loc[<span class="dv">1</span>] <span class="op">*</span> <span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>classe_mais_frequente <span class="op">=</span> tabela_classes[<span class="st">"n_i"</span>].idxmax()</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>percentual_classe <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>tabela_classes[<span class="st">'f_i'</span>]<span class="sc">.</span><span class="bu">max</span>() <span class="op">*</span> <span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>Markdown(</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"- A categoria de escolaridade mais frequente é **</span><span class="sc">{</span>categoria_mais_comum<span class="sc">}</span><span class="ss">**, com **</span><span class="sc">{</span>percentual_categoria<span class="sc">}</span><span class="ss">%** dos clientes.</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"- A inadimplência no mês seguinte atinge **</span><span class="sc">{</span>taxa_inadimplencia<span class="sc">}</span><span class="ss">%** da carteira.</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"- A faixa de limite mais frequente é **</span><span class="sc">{</span>classe_mais_frequente<span class="sc">}</span><span class="ss">** (milhares de NT$), com **</span><span class="sc">{</span>percentual_classe<span class="sc">}</span><span class="ss">%** dos clientes."</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Esses números descrevem a composição da carteira, mas ainda não explicam <em>por que</em> alguns clientes ficam inadimplentes. Descrever bem é o primeiro passo, e é sobre ele que o restante do módulo se constrói. A taxa de inadimplência, em particular, é a frequência relativa de uma categoria de uma variável qualitativa: um conceito simples, de enorme importância para o banco.</p>
+<p>Há ainda um alerta. Para confiar nessas tabelas, é preciso confiar nos dados. É aí que entra a próxima seção.</p>
+</section>
+<section id="qualidade-armadilhas-e-limitações" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="qualidade-armadilhas-e-limitações"><span class="header-section-number">1.6</span> Qualidade, armadilhas e limitações</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Armadilha 1: número não é medida
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Um tipo numérico no <code>pandas</code> não garante uma variável quantitativa. <code>status_pagamento_*</code> e <code>inadimplencia_proximo_mes</code> são números que representam categorias. Calcular a média deles produz um resultado sem significado.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Armadilha 2: nominal ou ordinal?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A escolaridade parece ordinal (ensino médio &lt; universidade &lt; pós-graduação), mas a categoria “outros” não cabe nessa ordem. Antes de calcular uma frequência acumulada, pergunte se a ordem existe de fato para <em>todas</em> as categorias.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Armadilha 3: Sturges tem várias versões
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Como vimos na <code>comparacao_sturges</code>, o logaritmo natural, o NumPy e o livro podem dar números de classes diferentes. Documente sempre qual versão você usou.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Armadilha 4: classes fechadas à direita ou à esquerda
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O <code>pandas</code> usa, por padrão, classes do tipo <span class="math inline">\((a, b]\)</span>, em que o limite superior pertence à classe. Os livros podem adotar a convenção contrária. Quando há valores exatamente iguais aos limites das classes, mudar a convenção muda a contagem.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Valores que merecem investigação
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ao classificar e tabular as colunas, alguns códigos chamam a atenção. Vamos listar as categorias de escolaridade marcadas como “sem documentação” e os códigos de status encontrados.</p>
+</div>
+</div>
+<div id="codigos-sem-documentacao" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>indices_sem_documentacao <span class="op">=</span> freq_absoluta_escolaridade.index.<span class="bu">str</span>.contains(<span class="st">"sem documentação"</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>freq_absoluta_escolaridade[indices_sem_documentacao]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>A documentação da base descreve só parte desses códigos, tanto na escolaridade quanto no status de pagamento (confira a lista impressa na conferência do status). O que fazer com eles é uma decisão de qualidade dos dados, e é exatamente o tema do próximo capítulo.</p>
+</section>
+<section id="fechamento" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="fechamento"><span class="header-section-number">1.7</span> Fechamento</h2>
+<section id="resumo-em-cinco-pontos" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="resumo-em-cinco-pontos"><span class="header-section-number">1.7.1</span> Resumo em cinco pontos</h3>
+<ol type="1">
+<li><strong>Qualitativa × quantitativa:</strong> a variável é qualitativa quando seus valores são categorias e quantitativa quando resultam de contagem ou medição.</li>
+<li><strong>O tipo no <code>pandas</code> não é o tipo estatístico:</strong> números podem ser rótulos, como no status de pagamento e na inadimplência.</li>
+<li><strong>População × amostra:</strong> a população é o grupo sobre o qual queremos falar; a amostra é o que observamos. O que calculamos na amostra é uma estatística, que estima um parâmetro.</li>
+<li><strong>Tabelas de frequência:</strong> <span class="math inline">\(n_i\)</span> conta, <span class="math inline">\(f_i = n_i/n\)</span> compara e <span class="math inline">\(N_i\)</span> acumula. A acumulada exige ordem e termina sempre em <span class="math inline">\(n\)</span>.</li>
+<li><strong>Classes e Sturges:</strong> a regra sugere um número de classes, mas existem versões diferentes, e o limite de cada classe precisa ser declarado.</li>
+</ol>
+</section>
+<section id="exercícios" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="exercícios"><span class="header-section-number">1.7.2</span> Exercícios</h3>
+<p><strong>Básico.</strong> Classifique as colunas <code>limite_credito</code>, <code>estado_civil</code>, <code>idade</code> e <code>status_pagamento_3</code>, justificando.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Gabarito
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>limite_credito</code>: quantitativa contínua (valor monetário medido). <code>estado_civil</code>: qualitativa nominal (categorias sem ordem). <code>idade</code>: quantitativa discreta (anos completos). <code>status_pagamento_3</code>: qualitativa ordinal (o número codifica uma situação ordenada).</p>
+</div>
+</div>
+</div>
+<p><strong>Intermediário.</strong> Construa a tabela completa (<span class="math inline">\(n_i\)</span>, <span class="math inline">\(f_i\)</span>, <span class="math inline">\(N_i\)</span> e <span class="math inline">\(f_i^{ac}\)</span>) para <code>status_pagamento_3</code>. Qual é o status mais frequente? Qual proporção dos clientes tem status menor ou igual a 0?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Gabarito
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Siga a mesma sequência da tabela de <code>status_pagamento_1</code>: <code>value_counts().sort_index()</code>, divisão por <code>n</code> e <code>cumsum()</code>. O status mais frequente é o de maior <span class="math inline">\(n_i\)</span> (use <code>idxmax()</code>). A proporção pedida é o valor de <span class="math inline">\(f_i^{ac}\)</span> na linha do status 0.</p>
+</div>
+</div>
+</div>
+<p><strong>Desafio.</strong> Refaça as classes do limite de crédito com <code>right=False</code> em <code>pd.cut</code> (classes fechadas à esquerda, ajustando o último limite para que o maior valor não fique de fora). Alguma contagem mudou? Explique.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Gabarito
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Se alguma contagem mudou, é porque há clientes com valor exatamente igual a um limite de classe: eles passam para a classe seguinte quando a convenção troca. Se nada mudou, nenhum valor coincide com um limite. Para incluir o maior valor com <code>right=False</code>, some uma pequena quantidade ao último limite, por exemplo <code>limites_classes[-1] + 0.001</code> (em milhares de NT$).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="a-resposta-ao-comitê" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="a-resposta-ao-comitê"><span class="header-section-number">1.7.3</span> A resposta ao comitê</h3>
+<div id="resposta-comite" class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>Markdown(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Ana Lise leva ao comitê um primeiro retrato da carteira: **</span><span class="sc">{</span>quantidade_clientes<span class="sc">}</span><span class="ss">** clientes, "</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"cuja categoria de escolaridade mais frequente é **</span><span class="sc">{</span>categoria_mais_comum<span class="sc">}</span><span class="ss">** (</span><span class="sc">{</span>percentual_categoria<span class="sc">}</span><span class="ss">%), "</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"e uma inadimplência de **</span><span class="sc">{</span>taxa_inadimplencia<span class="sc">}</span><span class="ss">%** no mês seguinte. "</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Ela também avisa que alguns códigos da base não têm documentação e que, antes de calcular médias "</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"ou comparar grupos, é preciso decidir o que fazer com eles."</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Na próxima etapa da história, Ana Lise vai auditar a qualidade da base antes de confiar em qualquer número.</p>
+
+
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list">
+<div id="ref-favero2017" class="csl-entry" role="listitem">
+FÁVERO, Luiz Paulo; BELFIORE, Patrícia. <strong>Manual de análise de dados: estatística e modelagem multivariada com Excel®, SPSS® e Stata®</strong>. Rio de Janeiro: Elsevier, 2017
+</div>
+<div id="ref-bussab2010" class="csl-entry" role="listitem">
+MORETTIN, Pedro Alberto; BUSSAB, Wilton de Oliveira. <strong>Estatística básica</strong>. 6. ed. São Paulo: Saraiva, 2010
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Apresentação">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Apresentação</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
